@@ -1,11 +1,4 @@
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * The content below * * * * * * * * * * * -->
-<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * -->
-<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * Delete the template below * * * * * * * * * -->
-<!-- * * * * * * * to get started with your project! * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+
 
 <main class="main">
   <div class="content">
@@ -13,19 +6,44 @@
       <option default>Brandeis</option>
       <option >WPI</option>
       <option >UMass Amherst</option>
-    </select> {{college()}} <br/>
+    </select> <br/>
     <button (click)="run()">Generate College Essay</button>
-  </div>
+  </div> <br />
+
+  <div (click)="advanced_on.set(true)">Advanced Features: </div>
+  @if (advanced_on()) {
+    Aspiring Major(s): <br />
+    <input [(ngModel)]="major"/><br /> <br />
+
+    Clubs and Projects: <br />
+    <textarea class="advanced_text_area" [(ngModel)]="clubs_proj"></textarea> <br /><br />
+
+    What interests me about this school(clubs, programs, etc.): <br />
+    <textarea class="advanced_text_area" [(ngModel)]="why_interested"></textarea> <br /><br />
+
+    Other relevant hobbies/interests: <br />
+    <textarea class="advanced_text_area" [(ngModel)]="misc_hobbies_interests"></textarea> <br /><br />
+
+    <button (click)="advanced_on.set(false)">Close</button> <br />
+  }
+
   <p style="white-space: pre-line;">{{ this.essay() }}</p>
+
+  @if (has_essays()) {
+    <button (click)="this.show_all_essays.set(true)">Show All Essays</button>
+  }
+
+  @if (show_all_essays()) {
+    <dialog id="all_essays" [attr.open]="show_all_essays() ? '' : null" popover>
+      <p id="essay_window" style="white-space: pre-line;">{{ this.essays()[current_essay] }}</p>
+      <button (click)="this.current_essay = (total_essays() + this.current_essay - 1) % total_essays()"> &lt;&lt; </button>
+      <button (click)="this.current_essay = (this.current_essay + 1) % total_essays()"> &gt;&gt; </button>
+      <button (click)="this.show_all_essays.set(false)">Close</button>
+      Essay {{this.current_essay + 1}} of {{total_essays()}}
+    </dialog>
+  }
 </main>
 
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * The content above * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * * -->
-<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * End of Placeholder  * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 
 
 <router-outlet />

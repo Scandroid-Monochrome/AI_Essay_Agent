@@ -1,0 +1,13 @@
+.advanced_text_area {
+    width: 500px;
+    height: 150px;
+}
+
+#all_essays {
+    height: 500px;
+}
+
+#essay_window {
+    height: 450px;
+    overflow-y: scroll;
+}
